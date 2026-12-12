@@ -1,7 +1,6 @@
 .partners {
     --partners-logo-width: 192px;
     --partners-gap: 48px;
-    --partners-speed: 48;
     padding: 3.5rem 0;
     background: #fff;
     scroll-margin-top: 90px;
@@ -131,7 +130,6 @@
     .partners {
         --partners-logo-width: 144px;
         --partners-gap: 32px;
-        --partners-speed: 40;
         padding: 2.5rem 0;
     }
 

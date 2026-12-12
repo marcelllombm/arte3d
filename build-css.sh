@@ -1,4 +1,4 @@
 #!/bin/bash
-# Gera css/app.min.css (bundle + minificado) a partir de css/styles.css.
-# Rode sempre que editar qualquer arquivo em css/ (exceto app.min.css).
-npx --yes lightningcss-cli --minify --bundle css/styles.css -o css/app.min.css
+# Mantém o comando anterior funcionando e atualiza também JS e versões de cache.
+set -euo pipefail
+bash "$(dirname "$0")/build-assets.sh"

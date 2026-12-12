@@ -30,13 +30,10 @@ function initPartnersMarquee() {
 
     let userPaused = false;
     let inView = false;
-    const cycleDuration = () => {
-      const speed = parseFloat(getComputedStyle(section).getPropertyValue('--partners-speed')) || 48;
-      return group.getBoundingClientRect().width / speed;
-    };
+    const compact = window.matchMedia('(max-width: 576px)');
     const loop = gsap.to(track, {
       xPercent: -50,
-      duration: cycleDuration(),
+      duration: 1,
       ease: 'none',
       repeat: -1,
       paused: true
@@ -60,9 +57,13 @@ function initPartnersMarquee() {
     });
     visibility.observe(section);
 
-    // Update speed after a breakpoint change without resetting the loop.
-    const resize = new ResizeObserver(() => loop.duration(cycleDuration()));
-    resize.observe(group);
+    // ResizeObserver supplies the layout result, without forcing a new reflow.
+    // The track contains two equal groups; keep their speed in pixels/second.
+    const resize = new ResizeObserver(([entry]) => {
+      const speed = compact.matches ? 40 : 48;
+      loop.duration(entry.contentRect.width / 2 / speed);
+    });
+    resize.observe(track);
     toggle.addEventListener('click', togglePlayback);
     document.addEventListener('visibilitychange', updatePlayback);
 
@@ -345,76 +346,64 @@ style.textContent = `
 `;
 document.head.appendChild(style);
 
-// O pôster (imagem) é o LCP; o vídeo só é carregado depois que a página terminou de carregar.
-// Se o vídeo não começar a tocar (iOS: servidor sem Range, Modo de Pouca Energia etc.),
-// trocamos por um WebP animado, que toca sozinho como qualquer imagem.
+// O vídeo e seu pôster já estão no HTML: a primeira imagem nunca é substituída.
+// Só buscamos o vídeo quando ele está visível e o visitante permite movimento.
 function initHeroVideo() {
-  const img = document.getElementById('hero-media');
-  if (!img || !img.dataset.video) return;
+  const video = document.getElementById('hero-media');
+  if (!video || !video.dataset.video) return;
 
-  if (navigator.connection && navigator.connection.saveData) return;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const connection = navigator.connection;
+  let inView = false;
+  let loading = false;
+  let objectUrl;
 
-  const swap = () => {
-    const video = document.createElement('video');
-    video.className = img.className;
-    video.poster = img.currentSrc || img.src;
-    video.width = img.width || 720;
-    video.height = img.height || 406;
-    // iOS exige os atributos (não só as propriedades) e o vídeo dentro do DOM
-    ['muted', 'loop', 'playsinline', 'webkit-playsinline', 'autoplay', 'disablepictureinpicture'].forEach(a => video.setAttribute(a, ''));
-    video.muted = true;
-    video.defaultMuted = true;
-    video.setAttribute('preload', 'auto');
-    video.setAttribute('aria-label', img.alt);
-    img.replaceWith(video); // mostra o mesmo pôster enquanto carrega
+  const shouldPlay = () => inView && !document.hidden && !reducedMotion.matches && !connection?.saveData;
 
-    let playing = false;
-    let done = false;
-    video.addEventListener('timeupdate', () => {
-      if (video.currentTime > 0) playing = true;
-    });
+  async function updatePlayback() {
+    if (!shouldPlay()) {
+      video.pause();
+      return;
+    }
+    if (loading) return;
 
-    const fallback = () => {
-      if (playing || done) return;
-      done = true;
-      const anim = new Image();
-      anim.className = img.className;
-      anim.alt = img.alt;
-      anim.width = video.width;
-      anim.height = video.height;
-      anim.decoding = 'async';
-      anim.onload = () => {
-        if (playing) return; // o vídeo começou enquanto a animação baixava
-        video.pause();
-        video.replaceWith(anim);
-      };
-      anim.src = img.dataset.anim;
-    };
+    if (!video.getAttribute('src')) {
+      loading = true;
+      try {
+        // A hospedagem atual responde 200 a pedidos Range. O blob mantém
+        // a reprodução no Safari/iOS sem disputar prioridade com o pôster.
+        const response = await fetch(video.dataset.video, { priority: 'low' });
+        if (!response.ok) throw new Error(response.status);
+        objectUrl = URL.createObjectURL(await response.blob());
+        video.src = objectUrl;
+      } catch {
+        video.src = video.dataset.video;
+      } finally {
+        loading = false;
+      }
+    }
 
-    const tryPlay = () => video.play().catch(() => {});
-    const watch = () => {
-      tryPlay();
-      if (img.dataset.anim) setTimeout(fallback, 2500);
-    };
+    if (shouldPlay()) {
+      video.muted = true;
+      // Quando o navegador bloqueia autoplay, o pôster permanece visível.
+      video.play().catch(() => {});
+    }
+  }
 
-    // O servidor não suporta requisições Range (exigidas pelo Safari/iOS para <video>),
-    // então baixamos o arquivo inteiro e o entregamos ao player como blob local.
-    fetch(img.dataset.video)
-      .then(r => {
-        if (!r.ok) throw new Error(r.status);
-        return r.blob();
-      })
-      .then(blob => {
-        video.src = URL.createObjectURL(new Blob([blob], { type: 'video/mp4' }));
-        watch();
-      })
-      .catch(() => {
-        video.src = img.dataset.video;
-        watch();
-      });
-  };
-
-  const start = () => setTimeout(swap, 300);
+  const visibility = new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    updatePlayback();
+  });
+  const start = () => visibility.observe(video);
   if (document.readyState === 'complete') start();
   else window.addEventListener('load', start, { once: true });
+
+  reducedMotion.addEventListener('change', updatePlayback);
+  connection?.addEventListener('change', updatePlayback);
+  document.addEventListener('visibilitychange', updatePlayback);
+  window.addEventListener('pageshow', updatePlayback);
+  window.addEventListener('pagehide', event => {
+    video.pause();
+    if (!event.persisted && objectUrl) URL.revokeObjectURL(objectUrl);
+  });
 }
