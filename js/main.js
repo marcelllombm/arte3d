@@ -7,7 +7,79 @@ document.addEventListener('DOMContentLoaded', () => {
   initBackToTop();
   initFormValidation();
   initHeroVideo();
+  initPartnersMarquee();
 });
+
+function initPartnersMarquee() {
+  const section = document.querySelector('.partners');
+  const track = section?.querySelector('.partners-track');
+  const group = track?.querySelector('.partners-group');
+  const toggle = section?.querySelector('.partners-toggle');
+  if (!section || !track || !group || !toggle || !window.gsap) return;
+
+  const media = gsap.matchMedia();
+  media.add('(prefers-reduced-motion: no-preference)', () => {
+    // Two equal groups make the halfway point identical to the starting frame.
+    const duplicate = group.cloneNode(true);
+    duplicate.setAttribute('aria-hidden', 'true');
+    duplicate.removeAttribute('aria-label');
+    duplicate.querySelectorAll('img').forEach(img => img.alt = '');
+    track.append(duplicate);
+    section.classList.add('is-animated');
+    toggle.hidden = false;
+
+    let userPaused = false;
+    let inView = false;
+    const cycleDuration = () => {
+      const speed = parseFloat(getComputedStyle(section).getPropertyValue('--partners-speed')) || 48;
+      return group.getBoundingClientRect().width / speed;
+    };
+    const loop = gsap.to(track, {
+      xPercent: -50,
+      duration: cycleDuration(),
+      ease: 'none',
+      repeat: -1,
+      paused: true
+    });
+
+    function updatePlayback() {
+      loop.paused(userPaused || !inView || document.hidden);
+    }
+
+    function togglePlayback() {
+      userPaused = !userPaused;
+      section.dataset.paused = String(userPaused);
+      toggle.setAttribute('aria-label', userPaused ? 'Retomar animação dos parceiros' : 'Pausar animação dos parceiros');
+      toggle.querySelector('span').textContent = userPaused ? 'Continuar' : 'Pausar';
+      updatePlayback();
+    }
+
+    const visibility = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      updatePlayback();
+    });
+    visibility.observe(section);
+
+    // Update speed after a breakpoint change without resetting the loop.
+    const resize = new ResizeObserver(() => loop.duration(cycleDuration()));
+    resize.observe(group);
+    toggle.addEventListener('click', togglePlayback);
+    document.addEventListener('visibilitychange', updatePlayback);
+
+    return () => {
+      visibility.disconnect();
+      resize.disconnect();
+      toggle.removeEventListener('click', togglePlayback);
+      document.removeEventListener('visibilitychange', updatePlayback);
+      duplicate.remove();
+      section.classList.remove('is-animated');
+      delete section.dataset.paused;
+      toggle.hidden = true;
+      toggle.setAttribute('aria-label', 'Pausar animação dos parceiros');
+      toggle.querySelector('span').textContent = 'Pausar';
+    };
+  });
+}
 
 function initHeader() {
   const header = document.querySelector('.header');

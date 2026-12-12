@@ -30,7 +30,7 @@
     <link rel="preload" href="fonts/inter-700.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" as="image" type="image/webp" href="img/hero-poster-360.webp" imagesrcset="img/hero-poster-360.webp 360w, img/hero-poster-720.webp 720w" imagesizes="(max-width: 576px) 85vw, 550px" fetchpriority="high" />
-    <link rel="stylesheet" href="css/app.min.css?v=3" />
+    <link rel="stylesheet" href="css/app.min.css?v=5" />
 
     <script type="application/ld+json">
     {
@@ -142,6 +142,36 @@
             <span>Scroll</span>
             <div class="scroll-mouse">
                 <div class="scroll-wheel"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="partners" id="parceiros" aria-labelledby="partners-title">
+        <div class="partners-container">
+            <div class="partners-header">
+                <div>
+                    <h2 class="partners-title" id="partners-title">Nossos parceiros</h2>
+                    <p class="partners-description">Marcas que confiam no nosso trabalho.</p>
+                </div>
+                <button class="partners-toggle" type="button" aria-label="Pausar animação dos parceiros" aria-controls="partners-track" hidden>
+                    <svg class="partners-pause-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 3v10M11 3v10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" /></svg>
+                    <svg class="partners-play-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m5 3 8 5-8 5Z" fill="currentColor" /></svg>
+                    <span>Pausar</span>
+                </button>
+            </div>
+            <div class="partners-viewport">
+                <div class="partners-track" id="partners-track">
+                    <ul class="partners-group" aria-label="Empresas parceiras">
+                        <li class="partners-logo"><img src="img/parceiro-capitao.webp" alt="Capitão Supermercado" width="1200" height="687" decoding="async" /></li>
+                        <li class="partners-logo"><img src="img/parceiro-casa-nova.webp" alt="Comercial Casa Nova" width="1200" height="754" decoding="async" /></li>
+                        <li class="partners-logo"><img src="img/parceiro-flor-de-maria.webp" alt="Flor de Maria" width="1200" height="935" decoding="async" /></li>
+                        <li class="partners-logo"><img src="img/parceiro-g2-veiculos.webp" alt="G2 Veículos" width="1200" height="999" decoding="async" /></li>
+                        <li class="partners-logo"><img src="img/parceiro-popular-alimentos.webp" alt="Popular Alimentos" width="1200" height="454" decoding="async" /></li>
+                        <li class="partners-logo"><img src="img/parceiro-unifarma.webp" alt="Unifarma" width="1200" height="761" decoding="async" /></li>
+                        <li class="partners-logo"><img src="img/parceiro-wl-magazine.webp" alt="WL Magazine" width="1200" height="650" decoding="async" /></li>
+                        <li class="partners-logo"><img src="img/parceiro-ze-baixinho.webp" alt="Zé Baixinho" width="1200" height="1200" decoding="async" /></li>
+                    </ul>
+                </div>
             </div>
         </div>
     </section>
@@ -689,7 +719,8 @@
         <a href="#" class="footer-back-to-top" aria-label="Voltar ao topo"><span aria-hidden="true">↑</span></a>
     </footer>
 
-    <script src="js/main.js?v=4" defer></script>
+    <script src="js/vendor/gsap.min.js?v=3.15.1" defer></script>
+    <script src="js/main.js?v=5" defer></script>
 </body>
 
 </html>
