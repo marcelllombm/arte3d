@@ -16,7 +16,8 @@
 }
 
 .services-container {
-    max-width: 1200px;
+    width: 100%;
+    max-width: 1920px;
     margin: 0 auto;
 }
 
@@ -56,18 +57,29 @@
 
 .services-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1.25rem, 1.75vw, 2rem);
 }
 
 .service-card {
     background: white;
-    padding: 2.5rem;
+    padding: 2.5rem clamp(1.5rem, 2.5vw - 0.5rem, 2.5rem);
     border-radius: 24px;
     position: relative;
     overflow: hidden;
     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     border: 2px solid transparent;
+}
+
+/* Alinha títulos, descrições, listas e links mesmo com quebras de linha. */
+@supports (grid-template-rows: subgrid) {
+    .service-card {
+        display: grid;
+        grid-row: span 5;
+        grid-template-rows: subgrid;
+        row-gap: 0;
+        justify-items: start;
+    }
 }
 
 .service-card::before {
@@ -201,17 +213,19 @@
     margin-bottom: 1.5rem;
 }
 
-@media (max-width: 992px) {
+@media (max-width: 1279px) {
     .services-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+}
 
+@media (max-width: 992px) {
     .services-title {
         font-size: 2.25rem;
     }
 }
 
-@media (max-width: 576px) {
+@media (max-width: 659px) {
     .services {
         padding: 4rem 1rem;
     }
