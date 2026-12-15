@@ -2,4 +2,4 @@ User-agent: *
 Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 
-Sitemap: https://arte3d.melombm.workers.dev/sitemap.xml
+Sitemap: https://arte3dcv.com.br/sitemap.xml

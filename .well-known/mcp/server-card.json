@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "version": "1.0",
+  "protocolVersion": "2025-06-18",
+  "serverInfo": {
+    "name": "arte3d",
+    "title": "Arte3D",
+    "version": "1.0.0"
+  },
+  "description": "Consulta somente leitura de serviços e contato da Arte3D, comunicação visual em Arapiraca - AL.",
+  "websiteUrl": "https://arte3dcv.com.br/",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://arte3dcv.com.br/mcp.php"
+  },
+  "capabilities": {
+    "tools": { "listChanged": false }
+  },
+  "authentication": { "required": false }
+}

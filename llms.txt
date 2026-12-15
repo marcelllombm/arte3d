@@ -3,16 +3,21 @@
 > Arte3D é uma empresa de comunicação visual em Arapiraca - AL. Produz fachadas em ACM, letreiros em 3D, adesivos automotivos, envelopamento e impressão em grande formato para empresas, com entrega em até 15 dias úteis.
 
 ## Páginas principais
-- [Início](https://arte3d.melombm.workers.dev/): apresentação da empresa e chamada para orçamento
-- [Serviços](https://arte3d.melombm.workers.dev/#servicos): impressão em lona, adesivos automotivos, fachadas e impressão em grande formato
-- [Quem somos](https://arte3d.melombm.workers.dev/#quem-somos): 20 anos de experiência e processo de trabalho
-- [Portfólio](https://arte3d.melombm.workers.dev/#portfolio): projetos recentes de fachadas, letreiros e envelopamento
-- [Depoimentos](https://arte3d.melombm.workers.dev/#depoimentos): opiniões de clientes
-- [Contato](https://arte3d.melombm.workers.dev/#fale-conosco): endereço, telefone, e-mail e horário
+- [Início](https://arte3dcv.com.br/): apresentação da empresa e chamada para orçamento
+- [Serviços](https://arte3dcv.com.br/#servicos): impressão em lona, adesivos automotivos, fachadas e impressão em grande formato
+- [Quem somos](https://arte3dcv.com.br/#quem-somos): 20 anos de experiência e processo de trabalho
+- [Portfólio](https://arte3dcv.com.br/#portfolio): projetos recentes de fachadas, letreiros e envelopamento
+- [Depoimentos](https://arte3dcv.com.br/#depoimentos): opiniões de clientes
+- [Sobre a Arte3D](https://arte3dcv.com.br/sobre.html): empresa, serviços e processo
+- [Contato](https://arte3dcv.com.br/contato.html): endereço, telefone, e-mail e horário
+
+## Para agentes
+- [Versão Markdown da página inicial](https://arte3dcv.com.br/index.md)
+- [MCP Server Card](https://arte3dcv.com.br/.well-known/mcp/server-card.json)
 
 ## Legal
-- [Termos de uso](https://arte3d.melombm.workers.dev/termos.html)
-- [Política de privacidade](https://arte3d.melombm.workers.dev/privacidade.html)
+- [Termos de uso](https://arte3dcv.com.br/termos.html)
+- [Política de privacidade](https://arte3dcv.com.br/privacidade.html)
 
 ## Contato
 - Endereço: R. União dos Palmares, 63 - Planalto, Arapiraca - AL, 57308-210
