@@ -33,29 +33,159 @@
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "LocalBusiness",
-      "name": "Arte3D",
-      "description": "Comunicação visual: fachadas em ACM, letreiros em 3D, envelopamento e impressão em grande formato.",
-      "url": "https://arte3d.melombm.workers.dev/",
-      "image": "https://arte3d.melombm.workers.dev/img/og-image.jpg",
-      "logo": "https://arte3d.melombm.workers.dev/img/logo-arte3d.png",
-      "telephone": "+5582996324195",
-      "email": "contato@arte3d.com.br",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "R. União dos Palmares, 63 - Planalto",
-        "addressLocality": "Arapiraca",
-        "addressRegion": "AL",
-        "postalCode": "57308-210",
-        "addressCountry": "BR"
-      },
-      "openingHoursSpecification": {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        "opens": "08:00",
-        "closes": "18:00"
-      },
-      "sameAs": ["https://www.instagram.com/arte3dcv/"]
+      "@graph": [
+        {
+          "@type": "LocalBusiness",
+          "@id": "https://arte3d.melombm.workers.dev/#organization",
+          "name": "Arte3D",
+          "description": "Comunicação visual em Arapiraca - AL: fachadas em ACM, letreiros em 3D, envelopamento e impressão em grande formato.",
+          "url": "https://arte3d.melombm.workers.dev/",
+          "image": "https://arte3d.melombm.workers.dev/img/og-image.jpg",
+          "logo": "https://arte3d.melombm.workers.dev/img/logo-arte3d.png",
+          "telephone": "+5582996324195",
+          "email": "contato@arte3d.com.br",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "R. União dos Palmares, 63 - Planalto",
+            "addressLocality": "Arapiraca",
+            "addressRegion": "AL",
+            "postalCode": "57308-210",
+            "addressCountry": "BR"
+          },
+          "areaServed": {
+            "@type": "City",
+            "name": "Arapiraca"
+          },
+          "openingHoursSpecification": {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday"
+            ],
+            "opens": "08:00",
+            "closes": "18:00"
+          },
+          "sameAs": [
+            "https://www.instagram.com/arte3dcv/"
+          ],
+          "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Serviços da Arte3D",
+            "itemListElement": [
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@id": "https://arte3d.melombm.workers.dev/#servico-impressao-em-lona"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@id": "https://arte3d.melombm.workers.dev/#servico-adesivos-automotivos"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@id": "https://arte3d.melombm.workers.dev/#servico-fachadas"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@id": "https://arte3d.melombm.workers.dev/#servico-impressao-grande-formato"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://arte3d.melombm.workers.dev/#website",
+          "url": "https://arte3d.melombm.workers.dev/",
+          "name": "Arte3D",
+          "inLanguage": "pt-BR",
+          "publisher": {
+            "@id": "https://arte3d.melombm.workers.dev/#organization"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://arte3d.melombm.workers.dev/#webpage",
+          "url": "https://arte3d.melombm.workers.dev/",
+          "name": "Arte3D - Fachadas em ACM, Letreiros 3D e Impressão Digital em Arapiraca",
+          "inLanguage": "pt-BR",
+          "isPartOf": {
+            "@id": "https://arte3d.melombm.workers.dev/#website"
+          },
+          "about": {
+            "@id": "https://arte3d.melombm.workers.dev/#organization"
+          }
+        },
+        {
+          "@type": "Service",
+          "@id": "https://arte3d.melombm.workers.dev/#servico-impressao-em-lona",
+          "name": "Impressão em Lona",
+          "description": "Banners, faixas e lonas de alta qualidade para eventos e fachadas.",
+          "url": "https://arte3d.melombm.workers.dev/#servicos",
+          "serviceType": "Impressão em Lona",
+          "areaServed": {
+            "@type": "City",
+            "name": "Arapiraca"
+          },
+          "provider": {
+            "@id": "https://arte3d.melombm.workers.dev/#organization"
+          }
+        },
+        {
+          "@type": "Service",
+          "@id": "https://arte3d.melombm.workers.dev/#servico-adesivos-automotivos",
+          "name": "Adesivos Automotivos",
+          "description": "Personalização profissional para veículos com acabamento perfeito: adesivos decorativos, perfurados e envelopamento total.",
+          "url": "https://arte3d.melombm.workers.dev/#servicos",
+          "serviceType": "Adesivos Automotivos",
+          "areaServed": {
+            "@type": "City",
+            "name": "Arapiraca"
+          },
+          "provider": {
+            "@id": "https://arte3d.melombm.workers.dev/#organization"
+          }
+        },
+        {
+          "@type": "Service",
+          "@id": "https://arte3d.melombm.workers.dev/#servico-fachadas",
+          "name": "Fachadas",
+          "description": "Fachadas comerciais de ACM, letreiros em 3D e placas luminosas.",
+          "url": "https://arte3d.melombm.workers.dev/#servicos",
+          "serviceType": "Fachadas",
+          "areaServed": {
+            "@type": "City",
+            "name": "Arapiraca"
+          },
+          "provider": {
+            "@id": "https://arte3d.melombm.workers.dev/#organization"
+          }
+        },
+        {
+          "@type": "Service",
+          "@id": "https://arte3d.melombm.workers.dev/#servico-impressao-grande-formato",
+          "name": "Impressão em grande formato",
+          "description": "Adesivos grandes, backdrops, totens e displays em qualquer tamanho.",
+          "url": "https://arte3d.melombm.workers.dev/#servicos",
+          "serviceType": "Impressão em grande formato",
+          "areaServed": {
+            "@type": "City",
+            "name": "Arapiraca"
+          },
+          "provider": {
+            "@id": "https://arte3d.melombm.workers.dev/#organization"
+          }
+        }
+      ]
     }
     </script>
 </head>
@@ -851,6 +981,7 @@
                 </div>
             </div>
             <div class="footer-bottom">
+                <div class="footer-legal"><a href="termos.html">Termos de uso</a><a href="privacidade.html">Política de privacidade</a></div>
                 <p class="footer-copyright">
                     © 2026 <span>Arte3D</span>. Todos os direitos reservados. | Desenvolvido por
                     <a href="https://instagram.com/marcelllombm" target="_blank" rel="noopener noreferrer"
