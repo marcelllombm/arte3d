@@ -18,7 +18,7 @@ function initPartnersMarquee() {
   if (!section || !track || !group || !toggle || !window.gsap) return;
 
   const media = gsap.matchMedia();
-  media.add('(prefers-reduced-motion: no-preference)', () => {
+  media.add('(min-width: 0px)', () => {
     // Two equal groups make the halfway point identical to the starting frame.
     const duplicate = group.cloneNode(true);
     duplicate.setAttribute('aria-hidden', 'true');
@@ -352,42 +352,29 @@ function initHeroVideo() {
   const video = document.getElementById('hero-media');
   if (!video || !video.dataset.video) return;
 
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const connection = navigator.connection;
   let inView = false;
-  let loading = false;
-  let objectUrl;
 
-  const shouldPlay = () => inView && !document.hidden && !reducedMotion.matches && !connection?.saveData;
+  // iOS ignora/bloqueia autoplay com "Reduzir movimento" ou modo de pouca energia;
+  // o vídeo é mudo e sem som, então tentamos sempre e repetimos no primeiro toque.
+  const shouldPlay = () => inView && !document.hidden && !connection?.saveData;
 
-  async function updatePlayback() {
+  function updatePlayback() {
     if (!shouldPlay()) {
       video.pause();
       return;
     }
-    if (loading) return;
-
     if (!video.getAttribute('src')) {
-      loading = true;
-      try {
-        // A hospedagem atual responde 200 a pedidos Range. O blob mantém
-        // a reprodução no Safari/iOS sem disputar prioridade com o pôster.
-        const response = await fetch(video.dataset.video, { priority: 'low' });
-        if (!response.ok) throw new Error(response.status);
-        objectUrl = URL.createObjectURL(await response.blob());
-        video.src = objectUrl;
-      } catch {
-        video.src = video.dataset.video;
-      } finally {
-        loading = false;
-      }
+      video.src = video.dataset.video;
+      video.preload = 'auto';
+      video.load();
     }
-
-    if (shouldPlay()) {
-      video.muted = true;
-      // Quando o navegador bloqueia autoplay, o pôster permanece visível.
-      video.play().catch(() => {});
-    }
+    video.muted = true;
+    video.defaultMuted = true;
+    video.setAttribute('playsinline', '');
+    video.setAttribute('webkit-playsinline', '');
+    const attempt = video.play();
+    if (attempt) attempt.catch(() => {});
   }
 
   const visibility = new IntersectionObserver(([entry]) => {
@@ -398,12 +385,11 @@ function initHeroVideo() {
   if (document.readyState === 'complete') start();
   else window.addEventListener('load', start, { once: true });
 
-  reducedMotion.addEventListener('change', updatePlayback);
+  ['touchstart', 'pointerdown', 'scroll', 'click'].forEach(type =>
+    window.addEventListener(type, () => { if (video.paused) updatePlayback(); }, { passive: true }));
+  video.addEventListener('canplay', () => { if (video.paused) updatePlayback(); });
   connection?.addEventListener('change', updatePlayback);
   document.addEventListener('visibilitychange', updatePlayback);
   window.addEventListener('pageshow', updatePlayback);
-  window.addEventListener('pagehide', event => {
-    video.pause();
-    if (!event.persisted && objectUrl) URL.revokeObjectURL(objectUrl);
-  });
+  window.addEventListener('pagehide', () => video.pause());
 }
